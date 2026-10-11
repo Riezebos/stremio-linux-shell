@@ -33,6 +33,12 @@ in
     wrapGAppsHook4 = pkgs.wrapGAppsHook4.override {gtk3 = gtk;};
   }).overrideAttrs (old: {
     inherit src version;
+    meta =
+      old.meta
+      // {
+        homepage = "https://github.com/Riezebos/stremio-linux-shell";
+        changelog = "https://github.com/Riezebos/stremio-linux-shell/commits/main/";
+      };
     buildInputs = old.buildInputs ++ [pkgs.libglvnd];
     cargoDeps = pkgs.runCommand "stremio-hdr-vendor" {} ''
       cp -r ${vendor} $out

@@ -193,6 +193,7 @@ impl Video {
             match result {
                 Ok(event) => callback(event),
                 Err(Error::Raw(e)) => {
+                    self.select_output(false);
                     error!("MPV errored with: {e}");
                     self.obj()
                         .emit_by_name::<()>("playback-ended", &[&"error".to_string()]);
