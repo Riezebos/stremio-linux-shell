@@ -117,6 +117,13 @@ impl Video {
             }
             name if STRING_PROPERTIES.contains(&name) => {
                 if let Some(value) = value.as_str() {
+                    // Stremio's web UI selects auto-copy on Linux, overriding
+                    // the initializer and choosing vulkan-copy on this NVIDIA
+                    // system. Keep hardware playback on the validated GL/NVDEC
+                    // path; an explicit software setting remains available.
+                    let value = if name == "hwdec" && value.starts_with("auto") {
+                        "nvdec"
+                    } else { value };
                     widget.set_property(name, value);
                 }
             }

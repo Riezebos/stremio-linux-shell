@@ -56,3 +56,10 @@ flatpak install -y \
 flatpak install ./flatpak/com.stremio.Stremio.Devel.flatpak
 flatpak run com.stremio.Stremio.Devel
 ```
+
+## Experimental embedded HDR10 fork
+
+This fork adds automatic HDR10/SDR output switching to the internal libmpv
+player on NVIDIA/KWin, keeping Stremio's controls and progress IPC. Build with
+`nix build` on x86_64 Linux. Read [HDR setup and limitations](docs/HDR.md) first:
+the private GTK and libmpv fixes in `nix/hdr` are required.
