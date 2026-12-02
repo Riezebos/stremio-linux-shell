@@ -26,9 +26,14 @@ replace("gdk/wayland/gdksurface-wayland.c",
   gdk_surface_set_color_state (GDK_SURFACE (self),
       g_object_get_data (G_OBJECT (self), "htpc-output-pq") ?
       gdk_color_state_get_rec2100_pq () : color_state);''')
+# Anchor on the before-paint handler's opening: its body changed in GTK 4.24.
 replace("gdk/wayland/gdksurface-wayland.c",
-        "  GdkFrameTimings *timings = gdk_frame_clock_get_current_timings (clock);",
-        '''  GdkWaylandSurface *self = GDK_WAYLAND_SURFACE (surface);
+        "on_frame_clock_before_paint (GdkFrameClock *clock,\n"
+        "                             GdkSurface     *surface)\n{\n",
+        '''on_frame_clock_before_paint (GdkFrameClock *clock,
+                             GdkSurface     *surface)
+{
+  GdkWaylandSurface *self = GDK_WAYLAND_SURFACE (surface);
   GdkColorState *preferred = g_object_get_data (G_OBJECT (surface), "htpc-preferred-color");
   GdkColorState *target = g_object_get_data (G_OBJECT (surface), "htpc-output-pq") ?
       gdk_color_state_get_rec2100_pq () : preferred;
@@ -37,7 +42,7 @@ replace("gdk/wayland/gdksurface-wayland.c",
       gdk_surface_set_color_state (surface, target);
       self->color_state_changed = TRUE;
     }
-  GdkFrameTimings *timings = gdk_frame_clock_get_current_timings (clock);''')
+''')
 
 replace("gtk/gtkglarea.c",
         "      if (gdk_gl_context_get_api (priv->context) == GDK_GL_API_GLES)\n        gdk_gl_texture_builder_set_format",
